@@ -39,12 +39,25 @@ namespace ViewModel
         }
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Person p = entity as Person;
+            if (p != null)
+            {
+                string sqlStr = $"DELETE FROM Person where id=@id";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", p.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Person p = entity as Person;
+            if (p != null)
+            {
+                string sqlStr = $"Insert INTO Person (PersonName,Email) VALUES (@name,@mail)";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@name", p.PersonName));
+                command.Parameters.Add(new OleDbParameter("@mail", p.Email));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)

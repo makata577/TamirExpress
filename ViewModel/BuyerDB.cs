@@ -40,26 +40,38 @@ namespace ViewModel
         }
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Buyer b = entity as Buyer;
+            if (b != null)
+            {
+                string sqlStr = $"DELETE FROM Buyer where id=@id";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", b.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Buyer b = entity as Buyer;
+            if (b != null)
+            {
+                string sqlStr = $"Insert INTO Buyer (ID) VALUES (@id)";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", b.Id));
+                //command.Parameters.Add(new OleDbParameter("@name", b.PersonName));
+                //command.Parameters.Add(new OleDbParameter("@mail", b.Email));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            Buyer b = entity as Buyer;
-            if(b!= null)
-            {
-                string sqlStr = $"Update Seller SET PersonName=@PersonName, Email=@Email Where ID=@ID";
-                command.CommandText = sqlStr ;
-                command.Parameters.Add(new OleDbParameter("@PersonName", b.PersonName));
-                command.Parameters.Add(new OleDbParameter("@Email", b.Email));
-                command.Parameters.Add(new OleDbParameter("@ID", b.Id));
+            //Buyer b = entity as Buyer;
+            //if(b!= null)
+            //{
+            //    string sqlStr = $"Update Buyer SET Where ID=@ID";
+            //    command.CommandText = sqlStr ;
+            //    command.Parameters.Add(new OleDbParameter("@ID", b.Id));
 
-            }
+            //}
         }
         public override void Update(BaseEntity entity)
         {
@@ -68,6 +80,24 @@ namespace ViewModel
             {
                 updated.Add(new ChangeEntity(this.CreateUpdatedSQL, entity));
                 updated.Add(new ChangeEntity(base.CreateUpdatedSQL, entity));
+            }
+        }
+        public override void Insert(BaseEntity entity)
+        {
+            BaseEntity reqEntity = this.NewEntity();
+            if (entity != null & entity.GetType() == reqEntity.GetType())
+            {
+                inserted.Add(new ChangeEntity(base.CreateInsertdSQL, entity));
+                inserted.Add(new ChangeEntity(this.CreateInsertdSQL, entity));
+            }
+        }
+        public override void Delete(BaseEntity entity)
+        {
+            Buyer b = entity as Buyer;
+            if (b != null)
+            {
+                deleted.Add(new ChangeEntity(this.CreateDeletedSQL, entity));
+                deleted.Add(new ChangeEntity(base.CreateDeletedSQL, entity));
             }
         }
 

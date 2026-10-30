@@ -38,12 +38,25 @@ namespace ViewModel
         }
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            ImagesForItem i = entity as ImagesForItem;
+            if (i != null)
+            {
+                string sqlStr = $"DELETE FROM ImagesForitem where id=@id";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", i.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            ImagesForItem i = entity as ImagesForItem;
+            if (i != null)
+            {
+                string sqlStr = $"Insert INTO ImagesForItem (ItemID,PicturePath) VALUES (@item,@picture)";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@item", i.ItemId));
+                command.Parameters.Add(new OleDbParameter("@picture", i.ItemPath));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)

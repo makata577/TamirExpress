@@ -8,13 +8,14 @@ namespace TamirExpressModel
 {
     public class PurDetails:BaseEntity
     {
-        private int purchaseCode;
-        private int buyerCode;
+        private Purchase purchaseCode;
+        private Buyer buyerCode;
         private int quantity;
-        private int itemCode;
-        public int PurchaseCode { get => purchaseCode; set => purchaseCode = value; }
-        public int BuyerCode { get => buyerCode; set => buyerCode = value; }
+        private Item itemCode;
+
+        public Purchase PurchaseCode { get => purchaseCode; set => purchaseCode = value; }
+        public Buyer BuyerCode { get => buyerCode; set => buyerCode = value; }
         public int Quantity { get => quantity; set => quantity = value; }
-        public int ItemCode { get => itemCode; set => itemCode = value; }
+        public Item ItemCode { get => itemCode; set => itemCode = value; }
     }
 }

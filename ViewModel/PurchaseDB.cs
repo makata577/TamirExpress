@@ -39,12 +39,26 @@ namespace ViewModel
 
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Purchase p = entity as Purchase;
+            if (p != null)
+            {
+                string sqlStr = $"DELETE FROM Purchase where id=@id";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", p.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Purchase p = entity as Purchase;
+            if (p != null)
+            {
+                string sqlStr = $"Insert INTO Purchase (Code,Buyer,DateOfPurchase) VALUES (@code,@buyer,@date)";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@code", p.Code));
+                command.Parameters.Add(new OleDbParameter("@buyer", p.Buyer.Id));
+                command.Parameters.Add(new OleDbParameter("@date", p.DateOfPurchase));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)

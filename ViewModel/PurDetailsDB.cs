@@ -24,9 +24,9 @@ namespace ViewModel
         protected override BaseEntity CreateModel(BaseEntity entity)
         {
             PurDetails pd = entity as PurDetails;
-            pd.PurchaseCode = int.Parse(reader["PurchaseCode"].ToString());
-            pd.ItemCode = int.Parse(reader["ItemCode"].ToString());
-            pd.BuyerCode = int.Parse(reader["BuyerCode"].ToString());
+            pd.PurchaseCode = PurchaseDB.SelectById((int)reader["PurchaseCode"]);
+            pd.ItemCode = ItemDB.SelectByID((int)reader["ItemCode"]);
+            pd.BuyerCode = BuyerDB.SelectById((int)reader["BuyerCode"]);
             base.CreateModel(entity);
             return pd;
         }
@@ -40,12 +40,28 @@ namespace ViewModel
         }
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            PurDetails p = entity as PurDetails;
+            if (p != null)
+            {
+                string sqlStr = $"DELETE FROM PurDetails where id=@id";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", p.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            PurDetails c = entity as PurDetails;
+            if (c != null)
+            {
+                string sqlStr = $"Insert INTO PurDetails (PurchaseCode,ItemCode,Quantity,BuyerCode) VALUES (@purcod,@icode,@quan,@bcod)";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@purcod", c.PurchaseCode.Id));
+                command.Parameters.Add(new OleDbParameter("@icode", c.ItemCode.Id));
+                command.Parameters.Add(new OleDbParameter("@quan", c.Quantity));
+                command.Parameters.Add(new OleDbParameter("@bcod", c.BuyerCode.Id));
+
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)

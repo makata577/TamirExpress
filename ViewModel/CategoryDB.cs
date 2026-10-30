@@ -39,12 +39,24 @@ namespace ViewModel
         }
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Category c=entity as Category;
+            if(c!= null)
+            {
+                string sqlStr = $"DELETE FROM Categories where id=@id";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", c.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Category c = entity as Category;
+            if (c != null)
+            {
+                string sqlStr = $"Insert INTO Categories (type_name) VALUES (@categ)";
+                command.CommandText = sqlStr ;
+                command.Parameters.Add(new OleDbParameter("@categ", c.Categ));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)

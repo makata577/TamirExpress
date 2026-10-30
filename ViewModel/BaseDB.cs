@@ -124,10 +124,10 @@ namespace ViewModel
         {
             BaseEntity reqEntity = this.NewEntity();
             if (entity != null & entity.GetType() == reqEntity.GetType())
-                {
-                    inserted.Add(new ChangeEntity(this.CreateInsertdSQL, entity));
-                }
-}
+            {
+                inserted.Add(new ChangeEntity(this.CreateInsertdSQL, entity));
+            }
+        }
 
 protected abstract void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd);
 public static List<ChangeEntity> updated = new List<ChangeEntity>();

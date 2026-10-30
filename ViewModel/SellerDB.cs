@@ -40,34 +40,66 @@ namespace ViewModel
         }
         protected override void CreateDeletedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Seller s = entity as Seller;
+            if (s != null)
+            {
+                string sqlStr = $"DELETE FROM Seller where id=@id";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", s.Id));
+            }
         }
 
         protected override void CreateInsertdSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            throw new NotImplementedException();
+            Seller s = entity as Seller;
+            if (s != null)
+            {
+                string sqlStr = $"Insert INTO Seller (ID) VALUES (@id)";
+                command.CommandText = sqlStr;
+                command.Parameters.Add(new OleDbParameter("@id", s.Id));
+                //command.Parameters.Add(new OleDbParameter("@name", s.PersonName));
+                //command.Parameters.Add(new OleDbParameter("@mail", s.Email));
+            }
         }
 
         protected override void CreateUpdatedSQL(BaseEntity entity, OleDbCommand cmd)
         {
-            Seller s = entity as Seller;
-            if (s != null)
-            {
-                string sqlStr = $"Update Seller SET PersonName=@PersonName, Email=@Email Where ID=@ID";
-                command.CommandText = sqlStr;
-                command.Parameters.Add(new OleDbParameter("@PersonName", s.PersonName));
-                command.Parameters.Add(new OleDbParameter("@Email", s.Email));
-                command.Parameters.Add(new OleDbParameter("@ID", s.Id));
+            //Seller s = entity as Seller;
+            //if (s != null)
+            //{
+            //    string sqlStr = $"Update Seller SET PersonName=@PersonName, Email=@Email Where ID=@ID";
+            //    command.CommandText = sqlStr;
+            //    command.Parameters.Add(new OleDbParameter("@PersonName", s.PersonName));
+            //    command.Parameters.Add(new OleDbParameter("@Email", s.Email));
+            //    command.Parameters.Add(new OleDbParameter("@ID", s.Id));
 
             }
         }
         public override void Update(BaseEntity entity)
         {
-            Seller b = entity as Seller;
-            if (b != null)
+            Seller s = entity as Seller;
+            if (s != null)
             {
                 updated.Add(new ChangeEntity(this.CreateUpdatedSQL, entity));
                 updated.Add(new ChangeEntity(base.CreateUpdatedSQL, entity));
+            }
+        }
+        public override void Insert(BaseEntity entity)
+        {
+            BaseEntity reqEntity = this.NewEntity();
+            if (entity != null & entity.GetType() == reqEntity.GetType())
+            {
+                inserted.Add(new ChangeEntity(base.CreateInsertdSQL, entity));
+                inserted.Add(new ChangeEntity(this.CreateInsertdSQL, entity));
+            }
+        }
+        public override void Delete(BaseEntity entity)
+        {
+            Seller s = entity as Seller;
+            if (s != null)
+            {
+                deleted.Add(new ChangeEntity(this.CreateDeletedSQL, entity));
+                deleted.Add(new ChangeEntity(base.CreateDeletedSQL, entity));
             }
         }
     }

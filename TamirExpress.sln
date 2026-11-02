@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.14.36408.4
+# Visual Studio Version 18
+VisualStudioVersion = 18.10.12224.181 stable
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TamirExpress", "TamirExpress\TamirExpress.csproj", "{41E86219-6BB6-4A0A-B2D8-A822FD862C05}"
 EndProject
@@ -15,6 +15,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Testi", "Testi\Testi.csproj
 		{8450D802-9172-425E-879D-850082915EA0} = {8450D802-9172-425E-879D-850082915EA0}
 		{A85702D0-A899-42CA-BA92-0E41694F40FC} = {A85702D0-A899-42CA-BA92-0E41694F40FC}
 	EndProjectSection
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TamirAPI", "TamirAPI\TamirAPI.csproj", "{4A36C194-96A2-4016-B655-9ACD40B3E699}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -38,6 +40,10 @@ Global
 		{CC4F22EA-5E16-4B71-A04C-8551677A1281}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{CC4F22EA-5E16-4B71-A04C-8551677A1281}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{CC4F22EA-5E16-4B71-A04C-8551677A1281}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4A36C194-96A2-4016-B655-9ACD40B3E699}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4A36C194-96A2-4016-B655-9ACD40B3E699}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4A36C194-96A2-4016-B655-9ACD40B3E699}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4A36C194-96A2-4016-B655-9ACD40B3E699}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

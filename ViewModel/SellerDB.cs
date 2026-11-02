@@ -73,8 +73,8 @@ namespace ViewModel
             //    command.Parameters.Add(new OleDbParameter("@Email", s.Email));
             //    command.Parameters.Add(new OleDbParameter("@ID", s.Id));
 
-            }
         }
+        
         public override void Update(BaseEntity entity)
         {
             Seller s = entity as Seller;

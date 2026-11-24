@@ -1,6 +1,214 @@
-@TamirAPI_HostAddress = http://localhost:5054
+@TamirAPI_HostAddress = http://localhost:5297
 
 GET {{TamirAPI_HostAddress}}/weatherforecast/
 Accept: application/json
+
+###
+
+GET {{TamirAPI_HostAddress}}/api/select/SelectAllBuyers
+
+###
+
+GET {{TamirAPI_HostAddress}}/api/select/SelectAllCategories
+
+###
+
+GET {{TamirAPI_HostAddress}}/api/select/SelectAllImageForItems
+
+###
+
+GET {{TamirAPI_HostAddress}}/api/select/SelectAllItems
+
+###
+
+GET {{TamirAPI_HostAddress}}/api/select/SelectAllPersons
+
+###
+
+GET {{TamirAPI_HostAddress}}/api/select/SelectAllPurchases
+
+###
+
+GET {{TamirAPI_HostAddress}}/api/select/SelectAllPurDetails
+
+###
+
+GET {{TamirAPI_HostAddress}}/api/select/SelectAllSellers
+
+###
+
+PUT {{TamirAPI_HostAddress}}/api/select/UpdateBuyer
+Content-Type: application/json
+
+{
+  //Buyer
+}
+
+###
+
+PUT {{TamirAPI_HostAddress}}/api/select/UpdateCategory
+Content-Type: application/json
+
+{
+  //Category
+}
+
+###
+
+PUT {{TamirAPI_HostAddress}}/api/select/UpdateImageForItem
+Content-Type: application/json
+
+{
+  //ImagesForItem
+}
+
+###
+
+PUT {{TamirAPI_HostAddress}}/api/select/UpdateItem
+Content-Type: application/json
+
+{
+  //Item
+}
+
+###
+
+PUT {{TamirAPI_HostAddress}}/api/select/UpdatePerson
+Content-Type: application/json
+
+{
+  //Person
+}
+
+###
+
+PUT {{TamirAPI_HostAddress}}/api/select/UpdatePurchase
+Content-Type: application/json
+
+{
+  //Purchase
+}
+
+###
+
+PUT {{TamirAPI_HostAddress}}/api/select/UpdatePurDetails
+Content-Type: application/json
+
+{
+  //PurDetails
+}
+
+###
+
+PUT {{TamirAPI_HostAddress}}/api/select/UpdateSeller
+Content-Type: application/json
+
+{
+  //Seller
+}
+
+###
+
+DELETE {{TamirAPI_HostAddress}}/api/select/DeleteBuyer
+
+###
+
+DELETE {{TamirAPI_HostAddress}}/api/select/DeleteCategory
+
+###
+
+DELETE {{TamirAPI_HostAddress}}/api/select/DeleteImageForItem
+
+###
+
+DELETE {{TamirAPI_HostAddress}}/api/select/DeleteItem
+
+###
+
+DELETE {{TamirAPI_HostAddress}}/api/select/DeletePerson
+
+###
+
+DELETE {{TamirAPI_HostAddress}}/api/select/DeletePurchase
+
+###
+
+DELETE {{TamirAPI_HostAddress}}/api/select/DeletePurDetails
+
+###
+
+DELETE {{TamirAPI_HostAddress}}/api/select/DeleteSeller
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/InsertBuyer
+Content-Type: application/json
+
+{
+  //Buyer
+}
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/InsertCategory
+Content-Type: application/json
+
+{
+  //Category
+}
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/InsertImageForItem
+Content-Type: application/json
+
+{
+  //ImagesForItem
+}
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/InsertItem
+Content-Type: application/json
+
+{
+  //Item
+}
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/InsertPerson
+Content-Type: application/json
+
+{
+  //Person
+}
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/InsertPurchase
+Content-Type: application/json
+
+{
+  //Purchase
+}
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/InsertPurDetails
+Content-Type: application/json
+
+{
+  //PurDetails
+}
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/InsertSeller
+Content-Type: application/json
+
+{
+  //Seller
+}
 
 ###

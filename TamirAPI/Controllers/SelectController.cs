@@ -247,6 +247,11 @@ namespace TamirAPI.Controllers
         public int UpdateBuyer([FromBody] Buyer b)
         {
             BuyerDB db = new BuyerDB();
+            Buyer existingBuyer = db.SelectAll().FirstOrDefault(a=>a.Id==b.Id);
+            if (existingBuyer == null)
+                return 0;
+            existingBuyer.PersonName = b.PersonName;
+            existingBuyer.Email = b.Email;      
             db.Update(b);
             int x = db.SaveChanges();
             return x;
@@ -256,6 +261,11 @@ namespace TamirAPI.Controllers
         public int UpdateSeller([FromBody] Seller s)
         {
             SellerDB db = new SellerDB();
+            Seller existingSeller = db.SelectAll().FirstOrDefault(a => a.Id == s.Id);
+            if (existingSeller == null)
+                return 0;
+            existingSeller.PersonName = s.PersonName;
+            existingSeller.Email = s.Email;
             db.Update(s);
             int x = db.SaveChanges();
             return x;

@@ -20,6 +20,10 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TamirAPI", "TamirAPI\TamirA
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "ApiInterface", "ApiInterface\ApiInterface.csproj", "{2CDFB9D0-6402-4B10-B736-F70519C1A070}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "TamirASP", "..\..\source\repos\TamirASP\TamirASP\TamirASP.csproj", "{A810E0FD-365A-E40C-C3F4-7BF037A0820C}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "UsersAccess", "UsersAccess\UsersAccess.csproj", "{59FFBA74-46B9-43AA-B73A-94AF0AB95F8E}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -50,6 +54,14 @@ Global
 		{2CDFB9D0-6402-4B10-B736-F70519C1A070}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{2CDFB9D0-6402-4B10-B736-F70519C1A070}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{2CDFB9D0-6402-4B10-B736-F70519C1A070}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A810E0FD-365A-E40C-C3F4-7BF037A0820C}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A810E0FD-365A-E40C-C3F4-7BF037A0820C}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A810E0FD-365A-E40C-C3F4-7BF037A0820C}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A810E0FD-365A-E40C-C3F4-7BF037A0820C}.Release|Any CPU.Build.0 = Release|Any CPU
+		{59FFBA74-46B9-43AA-B73A-94AF0AB95F8E}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{59FFBA74-46B9-43AA-B73A-94AF0AB95F8E}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{59FFBA74-46B9-43AA-B73A-94AF0AB95F8E}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{59FFBA74-46B9-43AA-B73A-94AF0AB95F8E}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

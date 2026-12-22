@@ -12,6 +12,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\TamirExpressModel\TamirExpressModel.csproj" />
+    <ProjectReference Include="..\UsersAccess\UsersAccess.csproj" />
     <ProjectReference Include="..\ViewModel\ViewModel.csproj" />
   </ItemGroup>
 

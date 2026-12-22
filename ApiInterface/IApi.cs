@@ -46,6 +46,7 @@ namespace ApiInterface
         public Task<int> DeleteImageForItem(int id);
         public Task<int> UpdateAImageForItem(ImagesForItem i);
         public Task<int> InsertImageForItem(ImagesForItem i);
-
+        public Task<int> Register(Users u);
+        public Task<int> Login(Users u);
     }
 }

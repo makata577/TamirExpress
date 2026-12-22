@@ -212,3 +212,20 @@ Content-Type: application/json
 }
 
 ###
+POST {{TamirAPI_HostAddress}}/api/select/Login
+Content-Type: application/json
+
+{
+  //Users
+}
+
+###
+
+POST {{TamirAPI_HostAddress}}/api/select/Register
+Content-Type: application/json
+
+{
+  //Users
+}
+
+###

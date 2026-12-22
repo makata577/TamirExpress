@@ -2,6 +2,7 @@
 using Microsoft.AspNetCore.Mvc;
 using TamirExpressModel;
 using ViewModel;
+using UsersAccess;
 
 namespace TamirAPI.Controllers
 {
@@ -9,6 +10,29 @@ namespace TamirAPI.Controllers
     [ApiController]
     public class SelectController : ControllerBase
     {
+        [HttpPost]
+        public IActionResult Register([FromBody] Users u)
+        {
+            UsersDB db = new UsersDB();
+            UserList list = db.SelectAll();
+            foreach (Users user in list)
+                if (u.User == user.User)
+                    return BadRequest(new { Message = "Username Already Exists", StatusCode = 400 });
+            db.Insert(u);
+            int x = db.SaveChanges();
+            return Ok();
+        }
+        [HttpPost]
+        public IActionResult Login([FromBody] Users u)
+        {
+            IActionResult ans= Unauthorized();
+            UsersDB db = new UsersDB();
+            UserList list = db.SelectAll();
+            foreach (Users user in list)
+                if (user.User == u.User && user.Password == u.Password && user.Email == user.Email) 
+                    ans=Ok();
+            return ans;
+        }
         [HttpGet]
         public CategoryList SelectAllCategories()
         {

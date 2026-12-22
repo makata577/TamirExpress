@@ -63,7 +63,6 @@ namespace ApiInterface
         public async Task<int> InsertAItem(Item i)
         { return (await client.PostAsJsonAsync<Item>(uri + "/api/select/InsertItem", i)).IsSuccessStatusCode ? 1 : 0; }
 
-
         public async Task<BuyerList> GetAllBuyers()
         { return await client.GetFromJsonAsync<BuyerList>(uri + "/api/select/SelectAllBuyers"); }
         public async Task<int> DeleteABuyer(int id)
@@ -90,5 +89,10 @@ namespace ApiInterface
         { return (await client.PutAsJsonAsync<ImagesForItem>(uri + "/api/select/UpdateImageForItem", i)).IsSuccessStatusCode ? 1 : 0; }
         public async Task<int> DeleteImageForItem(int id)
         { return (await client.DeleteAsync(uri + "/api/select/DeleteImageForItem/" + id)).IsSuccessStatusCode ? 1 : 0;}
+
+        public async Task<int> Register(Users u) 
+        { return (await client.PostAsJsonAsync<Users>(uri + "/api/select/Register", u)).IsSuccessStatusCode ? 1 : 0; }
+        public async Task<int> Login(Users u) 
+        { return (await client.PostAsJsonAsync<Users>(uri + "/api/select/Login", u)).IsSuccessStatusCode ? 1 : 0; }
     }
 }
